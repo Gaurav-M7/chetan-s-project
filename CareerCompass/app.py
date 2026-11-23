@@ -913,6 +913,8 @@ def submit_assessment():
         except Exception as e:
             app.logger.warning("Supabase sync warning on assessment: %s", str(e))
     except sqlite3.Error as e:
+        db.rollback()
+        session.pop("active_assessment_qids", None)
         flash("A database error occurred while saving your assessment. Please try submitting again.", "error")
         return redirect(url_for("assessment"))
 

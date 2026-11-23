@@ -1,6 +1,6 @@
 """Quick render verification for the anchor data-attribute fix."""
 import os, sys
-sys.path.insert(0, r'd:\Rajput\CareerCompass')
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 os.environ.setdefault('SECRET_KEY', 'test-only-key')
 os.environ.setdefault('WTF_CSRF_ENABLED', 'False')
 

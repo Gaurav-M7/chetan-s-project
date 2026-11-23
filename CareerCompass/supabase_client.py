@@ -169,7 +169,7 @@ def sync_roadmap_task_to_supabase(task_dict: dict) -> tuple[bool, str | None]:
         "updated_at": task_dict.get("updated_at")
     }
     headers = {"Prefer": "resolution=merge-duplicates,return=representation"}
-    success, res, err = _supabase_request("roadmap_progress", data=payload, method="POST", extra_headers=headers)
+    success, res, err = _supabase_request("roadmap_progress?on_conflict=user_id,career_domain,task_id", data=payload, method="POST", extra_headers=headers)
     return success, err
 
 

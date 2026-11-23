@@ -730,10 +730,11 @@ class CareerCompassTestCase(unittest.TestCase):
         self.assertIn("csvstudent@test.com", csv_text)
 
         # Reset password
-        db = flask_app.get_db()
-        cur = db.cursor()
-        cur.execute("SELECT id FROM users WHERE email = 'csvstudent@test.com'")
-        st_id = cur.fetchone()[0]
+        with flask_app.app.app_context():
+            db = flask_app.get_db()
+            cur = db.cursor()
+            cur.execute("SELECT id FROM users WHERE email = 'csvstudent@test.com'")
+            st_id = cur.fetchone()[0]
 
         reset_res = self.client.post(f"/admin/student/{st_id}/reset-password", data={
             "new_password": "NewSecretPassword123"
