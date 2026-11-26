@@ -445,6 +445,8 @@ def internal_error(error):
 # ============================================================================
 
 @app.route("/")
+@app.route("/api/index")
+@app.route("/api")
 def index():
     """
     Main entry point:
