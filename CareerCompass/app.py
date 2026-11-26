@@ -28,7 +28,28 @@ import supabase_client
 # Load environment configuration if available
 load_dotenv()
 
-app = Flask(__name__)
+# Resolve template and static directories across local and serverless execution environments
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+static_candidates = [
+    os.path.join(BASE_DIR, "static"),
+    os.path.join(os.path.dirname(BASE_DIR), "static"),
+    os.path.join(BASE_DIR, "api", "static"),
+]
+resolved_static = next((p for p in static_candidates if os.path.isdir(p)), os.path.join(BASE_DIR, "static"))
+
+template_candidates = [
+    os.path.join(BASE_DIR, "templates"),
+    os.path.join(os.path.dirname(BASE_DIR), "templates"),
+    os.path.join(BASE_DIR, "api", "templates"),
+]
+resolved_templates = next((p for p in template_candidates if os.path.isdir(p)), os.path.join(BASE_DIR, "templates"))
+
+app = Flask(
+    __name__,
+    static_folder=resolved_static,
+    static_url_path="/static",
+    template_folder=resolved_templates
+)
 
 # ============================================================================
 # SECURITY CONFIGURATIONS
