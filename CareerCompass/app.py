@@ -58,9 +58,10 @@ def resolve_database_path() -> str:
             raw_path = db_url[len("sqlite:///"):]
 
     if not raw_path:
-        # In serverless environments (Netlify / AWS Lambda), the deployment filesystem is read-only except /tmp
+        # In serverless environments (Vercel / Netlify / AWS Lambda), the deployment filesystem is read-only except /tmp
         is_serverless = bool(
-            os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+            os.environ.get("VERCEL")
+            or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
             or os.environ.get("LAMBDA_TASK_ROOT")
             or os.environ.get("NETLIFY")
         )
