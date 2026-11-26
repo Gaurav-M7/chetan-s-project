@@ -28,7 +28,6 @@
           <li><a href="{{ url_for('index') }}#home" class="nav-link">Home</a></li>
           <li><a href="{{ url_for('about') }}" class="nav-link">About CareerCompass</a></li>
           <li><a href="{{ url_for('sdgs') }}" class="nav-link">Our SDGs</a></li>
-          <li><a href="{{ url_for('admin_dashboard') }}" class="nav-link" style="color: var(--warm-brown); font-size: 0.85rem;">Admin</a></li>
           {% if user %}
           <li><a href="{{ url_for('dashboard') }}" class="nav-link"
               style="font-weight: 700; color: var(--forest-green);">Dashboard</a></li>

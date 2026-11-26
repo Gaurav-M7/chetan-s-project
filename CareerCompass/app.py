@@ -58,7 +58,24 @@ def resolve_database_path() -> str:
             raw_path = db_url[len("sqlite:///"):]
 
     if not raw_path:
-        raw_path = "careercompass.db"
+        # In serverless environments (Netlify / AWS Lambda), the deployment filesystem is read-only except /tmp
+        is_serverless = bool(
+            os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+            or os.environ.get("LAMBDA_TASK_ROOT")
+            or os.environ.get("NETLIFY")
+        )
+        if is_serverless:
+            import tempfile, shutil
+            tmp_db = os.path.join(tempfile.gettempdir(), "careercompass.db")
+            bundled_db = os.path.join(os.path.abspath(os.path.dirname(__file__)), "careercompass.db")
+            if not os.path.exists(tmp_db) and os.path.exists(bundled_db):
+                try:
+                    shutil.copyfile(bundled_db, tmp_db)
+                except Exception:
+                    pass
+            raw_path = tmp_db
+        else:
+            raw_path = "careercompass.db"
 
     # Always anchor relative paths to the application's directory
     if not os.path.isabs(raw_path):
